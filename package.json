@@ -1,0 +1,20 @@
+{
+  "name": "lichtschalter-card",
+  "version": "1.0.0",
+  "description": "Lichtschalter-Karte für Home Assistant",
+  "scripts": {
+    "build": "tsc && esbuild src/lichtschalter-card.ts --bundle --format=esm --minify --outfile=dist/lichtschalter-card.js",
+    "dev": "esbuild src/lichtschalter-card.ts --bundle --format=esm --sourcemap --outfile=dist/lichtschalter-card.js --watch=forever --servedir=dist --serve=0.0.0.0:5050 --cors-origin=*"
+  },
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "dependencies": {
+    "lit": "^3.3.3"
+  },
+  "devDependencies": {
+    "esbuild": "^0.28.2",
+    "typescript": "^7.0.2"
+  },
+  "private": true
+}
