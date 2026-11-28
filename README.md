@@ -1,21 +1,20 @@
-# Lichtschalter-Karte
+# Lichtschalter Card
 
-Eigene Lovelace-Karte für Home Assistant: Lichter ein- und ausschalten, mit Anzeige der Helligkeit.
+Lovelace-Karte für Home Assistant zum Schalten von Lampen und Schaltern.
 
-## Entwickeln
+- **Schalter und nicht dimmbare Lampen:** kompakte Zeile, ein Klick schaltet um
+- **Dimmbare Lampen:** große Karte mit Glühbirne und rundem Helligkeitsregler
+- **Automatisierungen:** zeigt, wie viele Automatisierungen die Entität verwenden (aktiv/gesamt), und öffnet sie im HA-Editor. Bei „Schalter als Lampe“-Helfern zählen die Automatisierungen des Schalters dahinter mit.
+- **Einfache Timer:** Ein- oder Ausschalten zu einer Uhrzeit oder bei Sonnenauf-/-untergang (mit Versatz), optional nur an bestimmten Wochentagen. Anlegen, bearbeiten und löschen direkt in der Karte. Bestehende Automatisierungen mit genau diesem Aufbau lassen sich ebenfalls in der Karte bearbeiten, wenn sie nur diese Entität oder Lampen aus demselben Bereich schalten.
 
-```sh
-npm install
-npm run dev     # baut bei jeder Änderung neu, liefert unter http://<rechner-ip>:5050/lichtschalter-card.js aus
-```
+Benötigt Home Assistant 2024.10 oder neuer. Timer anlegen und bearbeiten können nur Admins.
 
-Einmalig in Home Assistant eintragen: Einstellungen → Dashboards → ⋮ → Ressourcen → Ressource hinzufügen
-- URL: `http://192.168.8.170:5050/lichtschalter-card.js`
-- Typ: JavaScript-Modul
+## Installation über HACS
 
-Den Menüpunkt „Ressourcen“ gibt es nur im erweiterten Modus (Benutzerprofil → Erweiterter Modus).
-
-Nach einer Code-Änderung den Browser neu laden. Hilft das nicht, mit Strg+Shift+R den Cache umgehen.
+1. HACS → ⋮ → **Benutzerdefinierte Repositories**
+2. Repository: `https://github.com/tinecoding/lichtschalter-card`, Typ: **Dashboard**
+3. „Lichtschalter Card“ suchen und herunterladen. Die Dashboard-Ressource trägt HACS selbst ein.
+4. Browser neu laden.
 
 ## Verwenden
 
@@ -26,10 +25,20 @@ name: Wohnzimmer   # optional
 icon: mdi:lamp     # optional
 ```
 
-## Fertig bauen
+Die Karte erscheint auch im Dialog „Karte hinzufügen“ als **Lichtschalter**.
+
+## Entwickeln
 
 ```sh
-npm run build   # erzeugt dist/lichtschalter-card.js (minifiziert)
+npm install
+npm test        # Tests für die Timer-Erkennung
+npm run dev     # baut bei jeder Änderung neu, unter http://<rechner-ip>:5050/lichtschalter-card.js
 ```
 
-Die Datei nach `/config/www/` in Home Assistant kopieren und die Ressource auf `/local/lichtschalter-card.js` umstellen.
+Für die Entwicklung in HA unter Einstellungen → Dashboards → ⋮ → Ressourcen die Dev-URL als **JavaScript-Modul** eintragen. Dafür muss im Benutzerprofil der erweiterte Modus aktiv sein. Die HACS-Version muss in dieser Zeit entfernt sein, denn die Karte darf nur einmal registriert werden.
+
+## Neue Version veröffentlichen
+
+1. `version` in `package.json` erhöhen
+2. `npm run build` (erzeugt `dist/lichtschalter-card.js`, wird mit eingecheckt)
+3. Committen, pushen und auf GitHub ein Release mit Tag `vX.Y.Z` anlegen. HACS zeigt es dann als Update an.
